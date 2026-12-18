@@ -10,24 +10,40 @@
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2.4"/><path d="M7 6.5l10 4.5M7 17.5l10-4.5"/></svg></span>ML algorithm atlas</div>
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2.4"/><path d="M7 6.5l10 4.5M7 17.5l10-4.5"/></svg></span><span class="bt">ML algorithm atlas<small>MATH 461 · Machine Learning Studio</small></span></div>
   <nav aria-label="Sections">
     <a href="#atlas">Atlas</a><a href="#labs">Labs</a><a href="#metrics">Metrics</a><a href="#workflow">Workflow</a><a href="#guide">Choosing</a>
   </nav>
+  <a class="bar-cta" href="#labs">Open the labs</a>
 </div></header>
 
 <main class="wrap">
-<div class="intro">
-  <div class="eyebrow">Interactive machine learning reference</div>
-  <h1>Ten core machine learning algorithms, with their math and a way to run them</h1>
-  <p class="lead">Browse the equations, strengths and limits of seven supervised and three unsupervised algorithms, then open a lab and change the settings yourself. Every lab runs code written in this page, with no machine learning library behind it.</p>
-  <div class="hero-actions"><a class="cta" href="#atlas">Explore the atlas</a><a class="cta ghost" href="#labs">Open the labs</a></div>
-  <div class="counts" id="counts"></div>
-  <div class="formulas" aria-hidden="true"><span>ŷ = wᵀx + b</span><span>σ(z) = 1 / (1 + e⁻ᶻ)</span><span>J = Σ ‖xᵢ − μ‖²</span><span>θ ← θ − η∇L</span><span>P(c|x) ∝ P(c)ΠP(xⱼ|c)</span></div>
-</div>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="pill">MATH 461 · Interactive course companion</span>
+    <h1>Where algorithms meet <em>mathematics and code.</em></h1>
+    <p class="lead">Explore seven supervised and three unsupervised algorithms: their equations, strengths and limits. Then open a lab and change the settings yourself. Every lab runs code written in this page, with no machine learning library behind it.</p>
+    <div class="hero-actions"><a class="cta" href="#atlas">Explore the atlas</a><a class="cta ghost" href="#labs">Open the labs</a></div>
+    <p class="fine">Learn the idea, model it, run it and check the evidence on held-out data.</p>
+  </div>
+  <aside class="hero-card">
+    <div class="eyebrow">What is this atlas?</div>
+    <h2>Ten algorithms, <em>six live labs.</em></h2>
+    <p>A working reference: equations beside code you can run, not a report you only read.</p>
+    <div class="counts" id="counts"></div>
+    <div class="formulas" aria-hidden="true"><span>ŷ = wᵀx + b</span><span>σ(z) = 1 / (1 + e⁻ᶻ)</span><span>J = Σ ‖xᵢ − μ‖²</span><span>θ ← θ − η∇L</span><span>P(c|x) ∝ P(c)ΠP(xⱼ|c)</span></div>
+  </aside>
+</section>
+
+<section class="paths">
+  <a class="path" href="#atlas"><small>01 / LEARN</small><h3>Explore an algorithm. Understand it.</h3><p>Search the atlas, read the equations and see when each method works and when it fails.</p><span>Open the atlas →</span></a>
+  <a class="path" href="#labs"><small>02 / PRACTISE</small><h3>Run a lab. Watch it move.</h3><p>Change a setting and see the fit, the error and the held-out score respond.</p><span>Open the labs →</span></a>
+</section>
+
+<section class="quote"><span class="eyebrow">The spirit of this atlas</span><p>“Mathematics is most powerful when you can run it and see what it does.”</p></section>
 
 <section class="block" id="atlas">
-  <div class="sec-head"><span class="eyebrow">Reference</span><h2>Algorithm atlas</h2><p>Search by name or use case, or filter by family. Open any card for its equations.</p></div>
+  <div class="sec-head"><span class="eyebrow">Reference</span><h2>Algorithm <em>atlas.</em></h2><p>Search by name or use case, or filter by family. Open any card for its equations.</p></div>
   <div class="tools">
     <input class="search" id="q" type="search" placeholder="Search, for example margin, clustering, probability" aria-label="Search algorithms">
     <button class="btn" id="toggleAll" type="button">Expand all equations</button>
@@ -38,7 +54,7 @@
 </section>
 
 <section class="block" id="labs">
-  <div class="sec-head"><span class="eyebrow">Hands-on</span><h2>Interactive labs</h2><p>Each lab pairs the equations with a live implementation. Change a setting and watch the result, the error and the held-out score move.</p></div>
+  <div class="sec-head"><span class="eyebrow">Hands-on</span><h2>Interactive <em>labs.</em></h2><p>Each lab pairs the equations with a live implementation. Change a setting and watch the result, the error and the held-out score move.</p></div>
 
   <!-- Lab 1 -->
   <div class="lab" id="lab-gd">
@@ -162,7 +178,7 @@ precision = TP/(TP+FP)        recall = TP/(TP+FN)        F1 = 2PR/(P+R)        A
 </section>
 
 <section class="block" id="metrics">
-  <div class="sec-head"><span class="eyebrow">Validation</span><h2>Evaluation metrics</h2><p>Pick the metric before you train. Report it on data the model has never seen.</p></div>
+  <div class="sec-head"><span class="eyebrow">Validation</span><h2>Evaluation <em>metrics.</em></h2><p>Pick the metric before you train. Report it on data the model has never seen.</p></div>
   <div class="scroll"><table class="ref">
     <thead><tr><th>Task</th><th>Metric</th><th>Formula</th><th>Read it as</th></tr></thead>
     <tbody>
@@ -181,7 +197,7 @@ precision = TP/(TP+FP)        recall = TP/(TP+FN)        F1 = 2PR/(P+R)        A
 </section>
 
 <section class="block" id="workflow">
-  <div class="sec-head"><span class="eyebrow">Process</span><h2>The modelling workflow</h2><p>The order matters. Splitting before preprocessing is what keeps the test score honest.</p></div>
+  <div class="sec-head"><span class="eyebrow">Process</span><h2>The modelling <em>workflow.</em></h2><p>The order matters. Splitting before preprocessing is what keeps the test score honest.</p></div>
   <ol class="steps">
     <li><b>Frame the problem</b>Name the target, the decision it supports and the metric that matters.</li>
     <li><b>Explore and clean</b>Check types, missing values, outliers, class balance and correlations.</li>
@@ -194,7 +210,7 @@ precision = TP/(TP+FP)        recall = TP/(TP+FN)        F1 = 2PR/(P+R)        A
 </section>
 
 <section class="block" id="guide">
-  <div class="sec-head"><span class="eyebrow">Decision guide</span><h2>Choosing an algorithm</h2><p>A starting point across the ten algorithms, not a rule. Always compare against a simple baseline.</p></div>
+  <div class="sec-head"><span class="eyebrow">Decision guide</span><h2>Choosing an <em>algorithm.</em></h2><p>A starting point across the ten algorithms, not a rule. Always compare against a simple baseline.</p></div>
   <div class="scroll"><table class="ref">
     <thead><tr><th>Goal</th><th>Start with</th><th>Then try</th><th>Watch out for</th></tr></thead>
     <tbody>
@@ -212,7 +228,14 @@ precision = TP/(TP+FP)        recall = TP/(TP+FN)        F1 = 2PR/(P+R)        A
   </table></div>
 </section>
 
-<footer>All labs run in your browser with code written for this page. The datasets are synthetic and seeded, so results are repeatable until you change a setting or resample.</footer>
+<footer class="site-foot">
+  <div class="fcols">
+    <div><b class="fbrand">ML algorithm atlas</b><p>Ideas become meaningful through mathematics, running code and credible evidence.</p></div>
+    <div><h4>Explore</h4><a href="#atlas">Algorithm atlas</a><a href="#labs">Interactive labs</a><a href="#metrics">Evaluation metrics</a></div>
+    <div><h4>Practise</h4><a href="#workflow">Modelling workflow</a><a href="#guide">Choosing an algorithm</a></div>
+  </div>
+  <p class="fnote">All labs run in your browser with code written for this page. The datasets are synthetic and seeded, so results are repeatable until you change a setting or resample.</p>
+</footer>
 </main>
 <script src="script.js"></script>
 </body>
