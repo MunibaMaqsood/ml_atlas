@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ML algorithm atlas</title>
-<meta name="description" content="An interactive reference to machine learning algorithms. It has a searchable catalog of 34 algorithms with equations, strengths and limits, plus six live labs (gradient descent, k-means, k-nearest neighbours, logistic regression with a confusion matrix, bias and variance, model comparison) that run from-scratch code in the page. Also called a machine learning cheat sheet, course companion or algorithm encyclopedia.">
+<meta name="description" content="An interactive reference to ten core machine learning algorithms: k-nearest neighbours, naive Bayes, linear regression, logistic regression, support vector machines, decision trees, random forests, PCA, manifold learning and k-means. Each has its equations, strengths and limits, and six live labs run from-scratch code in the page. Also called a machine learning cheat sheet or course companion.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,17 +19,17 @@
 <main class="wrap">
 <div class="intro">
   <div class="eyebrow">Interactive machine learning reference</div>
-  <h1>Every core machine learning algorithm, with its math and a way to run it</h1>
-  <p class="lead">Browse the equations, strengths and limits of the main algorithm families, then open a lab and change the settings yourself. Every lab runs code written in this page, with no machine learning library behind it.</p>
+  <h1>Ten core machine learning algorithms, with their math and a way to run them</h1>
+  <p class="lead">Browse the equations, strengths and limits of seven supervised and three unsupervised algorithms, then open a lab and change the settings yourself. Every lab runs code written in this page, with no machine learning library behind it.</p>
   <div class="hero-actions"><a class="cta" href="#atlas">Explore the atlas</a><a class="cta ghost" href="#labs">Open the labs</a></div>
   <div class="counts" id="counts"></div>
-  <div class="formulas" aria-hidden="true"><span>ŷ = wᵀx + b</span><span>σ(z) = 1 / (1 + e⁻ᶻ)</span><span>J = Σ ‖xᵢ − μ‖²</span><span>θ ← θ − η∇L</span><span>softmax(QKᵀ/√d)V</span></div>
+  <div class="formulas" aria-hidden="true"><span>ŷ = wᵀx + b</span><span>σ(z) = 1 / (1 + e⁻ᶻ)</span><span>J = Σ ‖xᵢ − μ‖²</span><span>θ ← θ − η∇L</span><span>P(c|x) ∝ P(c)ΠP(xⱼ|c)</span></div>
 </div>
 
 <section class="block" id="atlas">
   <div class="sec-head"><span class="eyebrow">Reference</span><h2>Algorithm atlas</h2><p>Search by name or use case, or filter by family. Open any card for its equations.</p></div>
   <div class="tools">
-    <input class="search" id="q" type="search" placeholder="Search, for example margin, clustering, forecasting" aria-label="Search algorithms">
+    <input class="search" id="q" type="search" placeholder="Search, for example margin, clustering, probability" aria-label="Search algorithms">
     <button class="btn" id="toggleAll" type="button">Expand all equations</button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Filter by family" style="margin-bottom:14px"></div>
@@ -145,7 +145,7 @@ precision = TP/(TP+FP)        recall = TP/(TP+FN)        F1 = 2PR/(P+R)        A
   <!-- Lab 6 -->
   <div class="lab" id="lab-cmp">
     <div class="lab-head"><div class="lab-title"><span class="lab-no">6</span><h3>Model comparison and what-if analysis</h3></div>
-    <p>Five classifiers, all written in this page, trained on the same half-moons data. Change the noise, the amount of training data or a model setting and see which model wins on held-out data.</p></div>
+    <p>Four classifiers (logistic regression, naive Bayes, kNN and a decision tree), all written in this page, trained on the same half-moons data. Change the noise, the amount of training data or a model setting and see which model wins on held-out data.</p></div>
     <div class="lab-grid">
       <div class="bars" id="cmp-bars"></div>
       <div class="controls">
@@ -194,19 +194,20 @@ precision = TP/(TP+FP)        recall = TP/(TP+FN)        F1 = 2PR/(P+R)        A
 </section>
 
 <section class="block" id="guide">
-  <div class="sec-head"><span class="eyebrow">Decision guide</span><h2>Choosing an algorithm</h2><p>A starting point, not a rule. Always compare against a simple baseline.</p></div>
+  <div class="sec-head"><span class="eyebrow">Decision guide</span><h2>Choosing an algorithm</h2><p>A starting point across the ten algorithms, not a rule. Always compare against a simple baseline.</p></div>
   <div class="scroll"><table class="ref">
     <thead><tr><th>Goal</th><th>Start with</th><th>Then try</th><th>Watch out for</th></tr></thead>
     <tbody>
-      <tr><td>Predict a number, small tabular data</td><td>Linear or ridge regression</td><td>Random forest, gradient boosting</td><td>Outliers, collinear features</td></tr>
-      <tr><td>Predict a category, need probabilities</td><td>Logistic regression</td><td>Gradient boosting, SVM</td><td>Imbalanced classes, threshold choice</td></tr>
-      <tr><td>Non-linear tabular data</td><td>Random forest</td><td>Gradient boosting, neural network</td><td>Overfitting, leakage</td></tr>
-      <tr><td>Customer segmentation</td><td>K-means on scaled features</td><td>GMM, hierarchical, DBSCAN</td><td>Feature scaling, choice of k</td></tr>
-      <tr><td>Too many features</td><td>PCA</td><td>Lasso, t-SNE for plotting</td><td>PCA components are hard to interpret</td></tr>
-      <tr><td>Forecast a time series</td><td>Exponential smoothing</td><td>ARIMA, gradient boosting on lags</td><td>Never shuffle time. Validate forward in time.</td></tr>
-      <tr><td>Images, audio, text</td><td>Pretrained network, fine-tuned</td><td>CNN, transformer from scratch</td><td>Data size, compute cost</td></tr>
-      <tr><td>Sequential decisions</td><td>Q-learning on small state spaces</td><td>Policy gradient, deep RL</td><td>Reward design, sample efficiency</td></tr>
-      <tr><td>Rare anomalies</td><td>Isolation forest</td><td>GMM density, autoencoder</td><td>Few labels to validate against</td></tr>
+      <tr><td>Predict a number, roughly linear</td><td>Linear regression</td><td>Random forest, SVM</td><td>Outliers, collinear features, extrapolation</td></tr>
+      <tr><td>Predict a category, need probabilities</td><td>Logistic regression</td><td>Naive Bayes, SVM</td><td>Imbalanced classes, threshold choice</td></tr>
+      <tr><td>Fast probabilistic baseline, text or counts</td><td>Naive Bayes</td><td>Logistic regression</td><td>Correlated features distort probabilities</td></tr>
+      <tr><td>Small data with a meaningful distance</td><td>k-nearest neighbours</td><td>SVM</td><td>Feature scaling, irrelevant features, choice of k</td></tr>
+      <tr><td>Clear margin between classes</td><td>Support vector machine</td><td>Logistic regression</td><td>Scale features, tune C and the kernel</td></tr>
+      <tr><td>Readable rules on tabular data</td><td>Decision tree</td><td>Random forest</td><td>Overfitting, so limit the depth</td></tr>
+      <tr><td>Non-linear tabular data, best accuracy</td><td>Random forest</td><td>Single tree for explanation</td><td>Less transparent, leakage</td></tr>
+      <tr><td>Group unlabelled data</td><td>K-means on scaled features</td><td>Check silhouette across k</td><td>Initialisation, outliers, choice of k</td></tr>
+      <tr><td>Too many correlated features</td><td>PCA</td><td>Manifold learning for plots</td><td>Components are hard to interpret</td></tr>
+      <tr><td>Data on a curved surface</td><td>Manifold learning (Isomap, LLE)</td><td>PCA as a baseline</td><td>Neighbourhood size, disconnected graph</td></tr>
     </tbody>
   </table></div>
 </section>
