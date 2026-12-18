@@ -12,7 +12,7 @@
 <header class="bar"><div class="wrap">
   <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2.4"/><path d="M7 6.5l10 4.5M7 17.5l10-4.5"/></svg></span><span class="bt">ML algorithm atlas<small>MATH 461 · Machine Learning Studio</small></span></div>
   <nav aria-label="Sections">
-    <a href="#atlas">Atlas</a><a href="#labs">Labs</a><a href="#metrics">Metrics</a><a href="#workflow">Workflow</a><a href="#guide">Choosing</a>
+    <a href="#atlas">Atlas</a><a href="#labs">Labs</a><a href="#library">Library</a><a href="#metrics">Metrics</a><a href="#workflow">Workflow</a><a href="#guide">Choosing</a>
   </nav>
   <a class="bar-cta" href="#labs">Open the labs</a>
 </div></header>
@@ -22,7 +22,7 @@
   <div class="hero-copy">
     <span class="pill">MATH 461 · Interactive course companion</span>
     <h1>Where algorithms meet <em>mathematics and code.</em></h1>
-    <p class="lead">Explore seven supervised and three unsupervised algorithms: their equations, strengths and limits. Then open a lab and change the settings yourself. Every lab runs code written in this page, with no machine learning library behind it.</p>
+    <p class="lead">Explore seven supervised and three unsupervised algorithms: their equations, strengths and limits. Then open a lab and change the settings yourself. Every lab runs code written in this page, and the ML library section shows the scikit-learn classes you would use in practice.</p>
     <div class="hero-actions"><a class="cta" href="#atlas">Explore the atlas</a><a class="cta ghost" href="#labs">Open the labs</a></div>
     <p class="fine">Learn the idea, model it, run it and check the evidence on held-out data.</p>
   </div>
@@ -177,6 +177,38 @@ precision = TP/(TP+FP)        recall = TP/(TP+FN)        F1 = 2PR/(P+R)        A
   </div>
 </section>
 
+<section class="block" id="library">
+  <div class="sec-head"><span class="eyebrow">Python toolkit</span><h2>ML <em>library.</em></h2><p>The labs above run code written in this page. In practice you use these libraries. Each algorithm in the atlas maps to one scikit-learn class.</p></div>
+  <div class="paths" style="margin-top:0"><div class="path libc"><small>PYTHON LIBRARY</small><h3>NumPy</h3><p>Arrays and the linear algebra under every algorithm: dot products, eigenvectors, distances.</p></div><div class="path libc"><small>PYTHON LIBRARY</small><h3>pandas</h3><p>Loading, cleaning and inspecting tabular data before it reaches a model.</p></div><div class="path libc"><small>PYTHON LIBRARY</small><h3>scikit-learn</h3><p>One consistent API for all ten algorithms: fit, predict, transform, score.</p></div></div>
+  <div class="scroll"><table class="ref">
+    <thead><tr><th>Algorithm</th><th>Module</th><th>Class</th><th>Key settings</th></tr></thead>
+    <tbody>
+      <tr><td>k-nearest neighbours</td><td><code>sklearn.neighbors</code></td><td><code>KNeighborsClassifier</code></td><td>n_neighbors, metric</td></tr>
+      <tr><td>Naive Bayes</td><td><code>sklearn.naive_bayes</code></td><td><code>GaussianNB</code></td><td>var_smoothing, priors</td></tr>
+      <tr><td>Linear regression</td><td><code>sklearn.linear_model</code></td><td><code>LinearRegression</code></td><td>fit_intercept</td></tr>
+      <tr><td>Logistic regression</td><td><code>sklearn.linear_model</code></td><td><code>LogisticRegression</code></td><td>C, max_iter</td></tr>
+      <tr><td>Support vector machine</td><td><code>sklearn.svm</code></td><td><code>SVC</code></td><td>C, kernel, gamma</td></tr>
+      <tr><td>Decision tree</td><td><code>sklearn.tree</code></td><td><code>DecisionTreeClassifier</code></td><td>max_depth, criterion</td></tr>
+      <tr><td>Random forest</td><td><code>sklearn.ensemble</code></td><td><code>RandomForestClassifier</code></td><td>n_estimators, max_depth</td></tr>
+      <tr><td>PCA</td><td><code>sklearn.decomposition</code></td><td><code>PCA</code></td><td>n_components</td></tr>
+      <tr><td>Manifold learning</td><td><code>sklearn.manifold</code></td><td><code>MDS, Isomap, LocallyLinearEmbedding</code></td><td>n_components, n_neighbors</td></tr>
+      <tr><td>K-means</td><td><code>sklearn.cluster</code></td><td><code>KMeans</code></td><td>n_clusters, n_init, random_state</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin:26px 0 10px">One workflow for every classifier</h3>
+  <p class="meta-line">Scale inside a pipeline so the test data never leaks into the scaler, then score on held-out data.</p>
+  <pre class="math">from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.svm import SVC            # swap in any class from the table
+
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0)
+model = make_pipeline(StandardScaler(), SVC(C=1.0, kernel="rbf"))
+model.fit(X_tr, y_tr)                  # learn from training data only
+print("test accuracy:", model.score(X_te, y_te))
+print("5-fold CV:", cross_val_score(model, X_tr, y_tr, cv=5).mean())</pre>
+</section>
+
 <section class="block" id="metrics">
   <div class="sec-head"><span class="eyebrow">Validation</span><h2>Evaluation <em>metrics.</em></h2><p>Pick the metric before you train. Report it on data the model has never seen.</p></div>
   <div class="scroll"><table class="ref">
@@ -231,7 +263,7 @@ precision = TP/(TP+FP)        recall = TP/(TP+FN)        F1 = 2PR/(P+R)        A
 <footer class="site-foot">
   <div class="fcols">
     <div><b class="fbrand">ML algorithm atlas</b><p>Ideas become meaningful through mathematics, running code and credible evidence.</p></div>
-    <div><h4>Explore</h4><a href="#atlas">Algorithm atlas</a><a href="#labs">Interactive labs</a><a href="#metrics">Evaluation metrics</a></div>
+    <div><h4>Explore</h4><a href="#atlas">Algorithm atlas</a><a href="#labs">Interactive labs</a><a href="#library">ML library</a><a href="#metrics">Evaluation metrics</a></div>
     <div><h4>Practise</h4><a href="#workflow">Modelling workflow</a><a href="#guide">Choosing an algorithm</a></div>
   </div>
   <p class="fnote">All labs run in your browser with code written for this page. The datasets are synthetic and seeded, so results are repeatable until you change a setting or resample.</p>

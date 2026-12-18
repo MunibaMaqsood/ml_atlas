@@ -229,3 +229,7 @@ em{font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;font-style:it
 .site-foot a{display:block;color:rgba(255,255,255,.78);text-decoration:none;padding:3px 0;font-size:.92rem}.site-foot a:hover{color:#fff}
 .site-foot p{font-size:.9rem}.fnote{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:.8rem!important;color:rgba(255,255,255,.62)}
 @media (max-width:860px){.hero{grid-template-columns:1fr}.fcols{grid-template-columns:1fr}.bar-cta{display:none}}
+
+/* ML library section */
+#library code{font-family:var(--mono);font-size:.85rem;color:var(--accent);background:var(--soft);padding:2px 7px;border-radius:7px}
+.libc{cursor:default}.libc:hover{transform:none}.libc h3{font-size:1.3rem}
