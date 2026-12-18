@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML algorithm atlas</title>
+<meta name="description" content="An interactive reference to machine learning algorithms. It has a searchable catalog of 34 algorithms with equations, strengths and limits, plus six live labs (gradient descent, k-means, k-nearest neighbours, logistic regression with a confusion matrix, bias and variance, model comparison) that run from-scratch code in the page. Also called a machine learning cheat sheet, course companion or algorithm encyclopedia.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2.4"/><path d="M7 6.5l10 4.5M7 17.5l10-4.5"/></svg></span>ML algorithm atlas</div>
+  <nav aria-label="Sections">
+    <a href="#atlas">Atlas</a><a href="#labs">Labs</a><a href="#metrics">Metrics</a><a href="#workflow">Workflow</a><a href="#guide">Choosing</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<div class="intro">
+  <div class="eyebrow">Interactive machine learning reference</div>
+  <h1>Every core machine learning algorithm, with its math and a way to run it</h1>
+  <p class="lead">Browse the equations, strengths and limits of the main algorithm families, then open a lab and change the settings yourself. Every lab runs code written in this page, with no machine learning library behind it.</p>
+  <div class="hero-actions"><a class="cta" href="#atlas">Explore the atlas</a><a class="cta ghost" href="#labs">Open the labs</a></div>
+  <div class="counts" id="counts"></div>
+  <div class="formulas" aria-hidden="true"><span>ŷ = wᵀx + b</span><span>σ(z) = 1 / (1 + e⁻ᶻ)</span><span>J = Σ ‖xᵢ − μ‖²</span><span>θ ← θ − η∇L</span><span>softmax(QKᵀ/√d)V</span></div>
+</div>
+
+<section class="block" id="atlas">
+  <div class="sec-head"><span class="eyebrow">Reference</span><h2>Algorithm atlas</h2><p>Search by name or use case, or filter by family. Open any card for its equations.</p></div>
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="Search, for example margin, clustering, forecasting" aria-label="Search algorithms">
+    <button class="btn" id="toggleAll" type="button">Expand all equations</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by family" style="margin-bottom:14px"></div>
+  <div class="meta-line" id="shown"></div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section class="block" id="labs">
+  <div class="sec-head"><span class="eyebrow">Hands-on</span><h2>Interactive labs</h2><p>Each lab pairs the equations with a live implementation. Change a setting and watch the result, the error and the held-out score move.</p></div>
+
+  <!-- Lab 1 -->
+  <div class="lab" id="lab-gd">
+    <div class="lab-head"><div class="lab-title"><span class="lab-no">1</span><h3>Gradient descent on linear regression</h3></div>
+    <p>Fit a line to 40 noisy points by following the gradient of the squared error. Raise the learning rate past about 0.19 and the updates overshoot and the loss explodes.</p></div>
+    <pre class="math">ŷ = w·x + b        L(w, b) = (1/n) Σ (w·xᵢ + b − yᵢ)²
+∂L/∂w = (2/n) Σ (ŷᵢ − yᵢ)·xᵢ        ∂L/∂b = (2/n) Σ (ŷᵢ − yᵢ)
+w ← w − η·∂L/∂w        b ← b − η·∂L/∂b</pre>
+    <div class="lab-grid">
+      <div class="plots"><canvas id="gd-fit" aria-label="Data points and fitted line"></canvas><canvas id="gd-loss" aria-label="Loss against epoch"></canvas></div>
+      <div class="controls">
+        <label class="ctl"><span>Learning rate η <output id="gd-lr-o">0.05</output></span><input type="range" id="gd-lr" min="0.01" max="0.25" step="0.01" value="0.05"></label>
+        <div class="btns"><button class="btn primary" id="gd-run" type="button">Run</button><button class="btn" id="gd-step" type="button">Step</button><button class="btn" id="gd-reset" type="button">Reset</button></div>
+        <div class="read">
+          <div><small>Epoch</small><b id="gd-epoch">0</b></div><div><small>MSE</small><b id="gd-loss-v">–</b></div>
+          <div><small>w, b</small><b id="gd-wb">–</b></div><div><small>Closed form w*, b*</small><b id="gd-opt">–</b></div>
+        </div>
+        <p class="note" id="gd-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lab 2 -->
+  <div class="lab" id="lab-km">
+    <div class="lab-head"><div class="lab-title"><span class="lab-no">2</span><h3>K-means clustering</h3></div>
+    <p>Three hidden groups of 50 points. Step through assignment and update, and change k. Different seeds can land in different local minima, which is why the elbow curve and silhouette score help.</p></div>
+    <pre class="math">J = Σᵢ ‖xᵢ − μ_c(i)‖²        assign: c(i) = argminₖ ‖xᵢ − μₖ‖²        update: μₖ = mean of cluster k
+silhouette sᵢ = (bᵢ − aᵢ) / max(aᵢ, bᵢ)        a = mean distance inside own cluster, b = to nearest other cluster</pre>
+    <div class="lab-grid">
+      <div class="plots"><canvas id="km-plot" aria-label="Clustered points"></canvas><canvas id="km-elbow" aria-label="Inertia against k"></canvas></div>
+      <div class="controls">
+        <label class="ctl"><span>Clusters k <output id="km-k-o">3</output></span><input type="range" id="km-k" min="1" max="8" step="1" value="3"></label>
+        <div class="btns"><button class="btn primary" id="km-step" type="button">Step</button><button class="btn" id="km-run" type="button">Run</button><button class="btn" id="km-seed" type="button">New start</button></div>
+        <div class="read">
+          <div><small>Iteration</small><b id="km-it">0</b></div><div><small>Inertia J</small><b id="km-j">–</b></div>
+          <div><small>Silhouette</small><b id="km-sil">–</b></div><div><small>State</small><b id="km-state">ready</b></div>
+        </div>
+        <p class="note" id="km-note">The elbow chart below the plot shows the best inertia found for each k.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lab 3 -->
+  <div class="lab" id="lab-knn">
+    <div class="lab-head"><div class="lab-title"><span class="lab-no">3</span><h3>k-nearest neighbours and overfitting</h3></div>
+    <p>Two interleaved half-moons, split into 140 training and 60 held-out test points. Small k memorises the training set and its boundary becomes jagged. Watch the gap between training and test accuracy.</p></div>
+    <pre class="math">ŷ(x) = majority class among the k nearest training points        d(x, x′) = ‖x − x′‖₂</pre>
+    <div class="lab-grid">
+      <div class="plots"><canvas id="knn-plot" aria-label="Decision regions"></canvas><canvas id="knn-acc" aria-label="Accuracy against k"></canvas></div>
+      <div class="controls">
+        <label class="ctl"><span>Neighbours k <output id="knn-k-o">5</output></span><input type="range" id="knn-k" min="1" max="25" step="2" value="5"></label>
+        <label class="ctl"><span>Noise <output id="knn-n-o">0.30</output></span><input type="range" id="knn-n" min="0.1" max="0.5" step="0.05" value="0.3"></label>
+        <div class="read">
+          <div><small>Train accuracy</small><b id="knn-tr">–</b></div><div><small>Test accuracy</small><b id="knn-te">–</b></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--k0)"></i>class 0</span><span><i style="background:var(--k1)"></i>class 1</span><span>filled = train, ringed = test</span></div>
+        <p class="note" id="knn-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lab 4 -->
+  <div class="lab" id="lab-lr">
+    <div class="lab-head"><div class="lab-title"><span class="lab-no">4</span><h3>Logistic regression, confusion matrix and decision cost</h3></div>
+    <p>A model is trained once on 210 points and scored on 90 held-out points. Move the decision threshold to trade false alarms against missed positives, then set what a miss costs to find the cheapest threshold.</p></div>
+    <pre class="math">p = σ(wᵀx + b)        predict positive if p ≥ t
+precision = TP/(TP+FP)        recall = TP/(TP+FN)        F1 = 2PR/(P+R)        AUC = area under TPR vs FPR</pre>
+    <div class="lab-grid">
+      <div class="plots"><canvas id="lr-plot" aria-label="Held-out points and decision line"></canvas><canvas id="lr-roc" aria-label="ROC curve"></canvas></div>
+      <div class="controls">
+        <label class="ctl"><span>Threshold t <output id="lr-t-o">0.50</output></span><input type="range" id="lr-t" min="0.05" max="0.95" step="0.01" value="0.5"></label>
+        <label class="ctl"><span>A missed positive costs <output id="lr-c-o">1×</output></span><input type="range" id="lr-c" min="1" max="10" step="1" value="1"></label>
+        <div class="cm" id="lr-cm"></div>
+        <div class="read">
+          <div><small>Accuracy</small><b id="lr-acc">–</b></div><div><small>F1</small><b id="lr-f1">–</b></div>
+          <div><small>Precision</small><b id="lr-pre">–</b></div><div><small>Recall</small><b id="lr-rec">–</b></div>
+          <div><small>AUC</small><b id="lr-auc">–</b></div><div><small>Total cost</small><b id="lr-cost">–</b></div>
+        </div>
+        <p class="note" id="lr-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lab 5 -->
+  <div class="lab" id="lab-bv">
+    <div class="lab-head"><div class="lab-title"><span class="lab-no">5</span><h3>Bias, variance and regularisation</h3></div>
+    <p>Fit a polynomial to 30 noisy samples of sin(2πx) and score it on 100 held-out points. Training error keeps falling with degree. Test error falls, then rises. Ridge shrinks the weights and tames the high degrees.</p></div>
+    <pre class="math">ŷ = Σⱼ wⱼ uʲ, u = 2x − 1        w = (ΦᵀΦ + λI)⁻¹ Φᵀy        test error = E[(y − ŷ)²] = bias² + variance + noise</pre>
+    <div class="lab-grid">
+      <div class="plots"><canvas id="bv-fit" aria-label="Polynomial fit"></canvas><canvas id="bv-err" aria-label="Error against degree"></canvas></div>
+      <div class="controls">
+        <label class="ctl"><span>Polynomial degree <output id="bv-d-o">3</output></span><input type="range" id="bv-d" min="1" max="12" step="1" value="3"></label>
+        <label class="ctl"><span>Ridge λ <output id="bv-l-o">0</output></span><input type="range" id="bv-l" min="0" max="5" step="1" value="0"></label>
+        <div class="btns"><button class="btn" id="bv-new" type="button">Draw new sample</button></div>
+        <div class="read">
+          <div><small>Train MSE</small><b id="bv-tr">–</b></div><div><small>Test MSE</small><b id="bv-te">–</b></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--k0)"></i>train</span><span><i style="background:var(--k1)"></i>test</span><span>dashed = true curve</span></div>
+        <p class="note" id="bv-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lab 6 -->
+  <div class="lab" id="lab-cmp">
+    <div class="lab-head"><div class="lab-title"><span class="lab-no">6</span><h3>Model comparison and what-if analysis</h3></div>
+    <p>Five classifiers, all written in this page, trained on the same half-moons data. Change the noise, the amount of training data or a model setting and see which model wins on held-out data.</p></div>
+    <div class="lab-grid">
+      <div class="bars" id="cmp-bars"></div>
+      <div class="controls">
+        <label class="ctl"><span>Noise <output id="cmp-n-o">0.30</output></span><input type="range" id="cmp-n" min="0.05" max="0.6" step="0.05" value="0.3"></label>
+        <label class="ctl"><span>Training points <output id="cmp-m-o">80</output></span><input type="range" id="cmp-m" min="20" max="300" step="10" value="80"></label>
+        <label class="ctl"><span>Tree depth <output id="cmp-d-o">4</output></span><input type="range" id="cmp-d" min="1" max="10" step="1" value="4"></label>
+        <label class="ctl"><span>KNN neighbours k <output id="cmp-k-o">5</output></span><input type="range" id="cmp-k" min="1" max="25" step="2" value="5"></label>
+        <div class="btns"><button class="btn" id="cmp-new" type="button">Resample data</button></div>
+        <div class="legend"><span><i style="background:var(--line)"></i>train accuracy</span><span><i style="background:var(--accent)"></i>test accuracy (200 held-out points)</span></div>
+        <p class="note" id="cmp-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="metrics">
+  <div class="sec-head"><span class="eyebrow">Validation</span><h2>Evaluation metrics</h2><p>Pick the metric before you train. Report it on data the model has never seen.</p></div>
+  <div class="scroll"><table class="ref">
+    <thead><tr><th>Task</th><th>Metric</th><th>Formula</th><th>Read it as</th></tr></thead>
+    <tbody>
+      <tr><td>Regression</td><td>MSE / RMSE</td><td><code>(1/n) Σ (y − ŷ)²</code>, RMSE = √MSE</td><td>RMSE is in the units of y and punishes large errors.</td></tr>
+      <tr><td>Regression</td><td>MAE</td><td><code>(1/n) Σ |y − ŷ|</code></td><td>Typical miss size, less sensitive to outliers.</td></tr>
+      <tr><td>Regression</td><td>R²</td><td><code>1 − SS_res / SS_tot</code></td><td>Share of variance explained. Below 0 means worse than predicting the mean.</td></tr>
+      <tr><td>Classification</td><td>Accuracy</td><td><code>(TP + TN) / N</code></td><td>Misleading when classes are imbalanced.</td></tr>
+      <tr><td>Classification</td><td>Precision, recall, F1</td><td><code>TP/(TP+FP)</code>, <code>TP/(TP+FN)</code>, <code>2PR/(P+R)</code></td><td>Precision counts false alarms. Recall counts misses.</td></tr>
+      <tr><td>Classification</td><td>ROC-AUC</td><td>Area under TPR vs FPR</td><td>Chance a random positive scores above a random negative. 0.5 is chance.</td></tr>
+      <tr><td>Classification</td><td>Log loss</td><td><code>−(1/n) Σ [y log p + (1−y) log(1−p)]</code></td><td>Rewards well-calibrated probabilities.</td></tr>
+      <tr><td>Clustering</td><td>Inertia, silhouette</td><td><code>Σ ‖x − μ‖²</code>, <code>(b − a)/max(a, b)</code></td><td>Silhouette runs from −1 to 1. Higher means tighter, better separated clusters.</td></tr>
+      <tr><td>Validation</td><td>k-fold cross-validation</td><td>Average the score over k train and validation splits</td><td>Stable estimate for tuning. Use time-ordered splits for time series.</td></tr>
+      <tr><td>Validation</td><td>Train and test gap</td><td>score<sub>train</sub> − score<sub>test</sub></td><td>A large gap signals overfitting. Two low scores signal underfitting.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block" id="workflow">
+  <div class="sec-head"><span class="eyebrow">Process</span><h2>The modelling workflow</h2><p>The order matters. Splitting before preprocessing is what keeps the test score honest.</p></div>
+  <ol class="steps">
+    <li><b>Frame the problem</b>Name the target, the decision it supports and the metric that matters.</li>
+    <li><b>Explore and clean</b>Check types, missing values, outliers, class balance and correlations.</li>
+    <li><b>Split first</b>Hold out a test set before scaling or imputing, so statistics come from training data only.</li>
+    <li><b>Fit a baseline</b>Start with the mean, a majority class or a linear model to set the bar.</li>
+    <li><b>Validate and tune</b>Use cross-validation to choose hyperparameters. Compare models on the same folds.</li>
+    <li><b>Test once</b>Score the final model on the held-out set a single time and report it.</li>
+    <li><b>Explain and monitor</b>Inspect errors and feature effects. Watch for drift after deployment.</li>
+  </ol>
+</section>
+
+<section class="block" id="guide">
+  <div class="sec-head"><span class="eyebrow">Decision guide</span><h2>Choosing an algorithm</h2><p>A starting point, not a rule. Always compare against a simple baseline.</p></div>
+  <div class="scroll"><table class="ref">
+    <thead><tr><th>Goal</th><th>Start with</th><th>Then try</th><th>Watch out for</th></tr></thead>
+    <tbody>
+      <tr><td>Predict a number, small tabular data</td><td>Linear or ridge regression</td><td>Random forest, gradient boosting</td><td>Outliers, collinear features</td></tr>
+      <tr><td>Predict a category, need probabilities</td><td>Logistic regression</td><td>Gradient boosting, SVM</td><td>Imbalanced classes, threshold choice</td></tr>
+      <tr><td>Non-linear tabular data</td><td>Random forest</td><td>Gradient boosting, neural network</td><td>Overfitting, leakage</td></tr>
+      <tr><td>Customer segmentation</td><td>K-means on scaled features</td><td>GMM, hierarchical, DBSCAN</td><td>Feature scaling, choice of k</td></tr>
+      <tr><td>Too many features</td><td>PCA</td><td>Lasso, t-SNE for plotting</td><td>PCA components are hard to interpret</td></tr>
+      <tr><td>Forecast a time series</td><td>Exponential smoothing</td><td>ARIMA, gradient boosting on lags</td><td>Never shuffle time. Validate forward in time.</td></tr>
+      <tr><td>Images, audio, text</td><td>Pretrained network, fine-tuned</td><td>CNN, transformer from scratch</td><td>Data size, compute cost</td></tr>
+      <tr><td>Sequential decisions</td><td>Q-learning on small state spaces</td><td>Policy gradient, deep RL</td><td>Reward design, sample efficiency</td></tr>
+      <tr><td>Rare anomalies</td><td>Isolation forest</td><td>GMM density, autoencoder</td><td>Few labels to validate against</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>All labs run in your browser with code written for this page. The datasets are synthetic and seeded, so results are repeatable until you change a setting or resample.</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
